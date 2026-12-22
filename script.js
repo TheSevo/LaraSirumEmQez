@@ -134,7 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 4. Compteur de jours de la relation
     // ⚠️ Modifiez cette date avec la date de votre rencontre (Année-Mois-Jour)
-    const dateRencontre = new Date("2022-08-12T16:50:00").getTime();
+    // +04:00 = heure d'Arménie, pour afficher le même compteur dans tous les pays
+    const dateRencontre = new Date("2022-08-12T16:50:00+04:00").getTime();
     
     const daysEl = document.getElementById("days");
     const hoursEl = document.getElementById("hours");
