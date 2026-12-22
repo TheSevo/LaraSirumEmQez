@@ -727,6 +727,7 @@ body:not(.night-mode) .theme-toggle {
 
 .memory-content img, .memory-content video {
     width: 100%;
+    height: auto; /* Réserve la place des photos avant leur chargement (width/height du HTML) */
     border-radius: 10px;
     margin-top: 1.5rem;
     display: block;
@@ -799,6 +800,12 @@ body:not(.night-mode) .theme-toggle {
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
     filter: grayscale(0%) contrast(1); /* Révélation des couleurs */
+}
+
+/* Mariage : couleurs d'origine, cadrage vers le haut pour garder les visages */
+.gallery-mariage .gallery-grid img {
+    filter: none;
+    object-position: center 15%;
 }
 
 /* Lightbox (Plein écran pour images) */
@@ -1111,8 +1118,8 @@ body.night-mode #audio-progress { background: #2a3655; }
 
     /* --- Barre de navigation --- */
     .navbar ul {
-        gap: 1rem;
-        font-size: 0.8rem; /* Police du menu plus petite */
+        gap: 0.5rem;
+        font-size: 0.72rem; /* Police du menu plus petite, pour 5 liens */
         padding: 0 10px;
     }
 
