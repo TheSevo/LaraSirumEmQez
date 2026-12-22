@@ -172,10 +172,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // ⚠️ Remplacez par vos 2 emojis réels
     const secretMotDePasse = "❤️🥑";
 
+    // Ignore les espaces et le caractère invisible \uFE0F, que certains claviers n'ajoutent pas après ❤
+    const normaliser = (texte) => texte.replace(/[\s\uFE0F]/g, "");
+
     if (passwordForm) {
         passwordForm.addEventListener("submit", (e) => {
             e.preventDefault(); // Empêche la page de se recharger
-            if (passwordInput.value === secretMotDePasse) {
+            if (normaliser(passwordInput.value) === normaliser(secretMotDePasse)) {
                 passwordOverlay.classList.add("hidden");
                 document.body.classList.remove("locked"); // Débloque le défilement
 
