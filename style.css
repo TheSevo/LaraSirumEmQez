@@ -790,7 +790,7 @@ body:not(.night-mode) .theme-toggle {
     object-fit: cover;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.25s ease-out;
+    transition: opacity 0.8s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.25s ease-out;
     filter: grayscale(60%) contrast(1.1); /* Effet nostalgique */
     cursor: pointer;
 }
@@ -1119,12 +1119,16 @@ body.night-mode #audio-progress { background: #2a3655; }
     /* --- Animation 'Essaye le mode nuit' adaptée au mobile --- */
     .night-mode-hint {
         top: calc(100% + 5px); /* Place le texte en dessous du bouton */
+        left: auto;
+        right: 0; /* Aligné sur le bouton pour ne pas dépasser de l'écran */
+        transform: none;
+        text-align: right; /* Garde la flèche sous le bouton */
         font-size: 0.75rem;
         animation: pointToButtonMobile 1.5s infinite ease-in-out;
     }
     @keyframes pointToButtonMobile {
-        0%, 100% { transform: translateX(-50%) translateY(0); }
-        50% { transform: translateX(-50%) translateY(-3px); }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
     }
 
     /* --- Compteur --- */
